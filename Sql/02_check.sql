@@ -1,16 +1,16 @@
--- 03_checks.sql | Olist data quality checks
+-- 03_checks.sql | Olist raw data quality checks
 
 -- 1. Row / distinct counts
-select count(distinct customer_unique_id) as unique_customers from customers;   -- 96096
-select count(*) as geo_rows from geolocation; --1000163
-select count(distinct order_id) from order_items; --  98666
-select count(distinct order_id) from order_payments; -- 99440
-select count(distinct review_id) from order_reviews; --98410
-select count(distinct order_id) from order_reviews; --98673
-select count(distinct order_id) from orders; -- 99441
-select count(*) from product_category_translation; --71
-select count(distinct product_id) from products; -- 32951
-select count(distinct seller_id) from sellers; --3095
+select count(distinct customer_unique_id) as unique_customers from customers;
+select count(*) as geo_rows from geolocation;
+select count(distinct order_id) from order_items;
+select count(distinct order_id) from order_payments;
+select count(distinct review_id) from order_reviews;
+select count(distinct order_id) from order_reviews;
+select count(distinct order_id) from orders;
+select count(*) from product_category_translation;
+select count(distinct product_id) from products;
+select count(distinct seller_id) from sellers;
 
 -- 2. Orders per status
 select order_status, count(*) as orders
@@ -22,7 +22,7 @@ order by orders desc;
 select count(*)
 from orders o
 left join order_items i on i.order_id = o.order_id
-where i.order_id is null; --775
+where i.order_id is null;
 
 select o.order_status, count(*) as orders
 from orders o
@@ -34,16 +34,16 @@ order by orders desc;
 -- 4a. Delivery date present but status not delivered
 select count(*) from orders
 where order_delivered_customer_date is not null
-  and order_status <> 'delivered'; --6
+  and order_status <> 'delivered';
 
 -- 4b. Status delivered but delivery date NULL
 select count(*) from orders
 where order_delivered_customer_date is null
-  and order_status = 'delivered'; --8
+  and order_status = 'delivered';
 
 -- 5. Delivered before purchased
 select count(*) from orders
-where order_delivered_customer_date < order_purchase_timestamp; --0
+where order_delivered_customer_date < order_purchase_timestamp;
 
 -- 6. Orders per year-month
 select extract(year from order_purchase_timestamp)  as yr,
@@ -72,4 +72,4 @@ from (
     from order_reviews
     group by order_id
     having count(*) > 1
-) t; --547
+) t;
