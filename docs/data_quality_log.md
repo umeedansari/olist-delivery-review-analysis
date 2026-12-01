@@ -12,6 +12,7 @@
 | 8 | Delivered before purchased | 0 | None needed. |
 | 9 | Delivered orders in view with no review | 643 (0.67%) | Kept. They drop out of review averages automatically. Review-based sample is 95,560. |
 | 10 | Orders in view with no items | 0 | None needed. |
-
-## Final view
-clean_orders: 96,203 rows, one per order_id (verified).
+| 11 | Products with no category | 610 products (affects 610 orders: fill in from Q3 'no_category' row) | Shown as 'no_category'. Not recoverable from the data. |
+| 12 | Products with untranslated category | 13 | Shown under their Portuguese category name. |
+| 13 | Orders with items in several categories | n/a | Counted in each category, so category totals do not sum to 96,203. |
+| 14 | States with fewer than 100 orders | AC (80), AP (67), RR (40) | Excluded from the state analysis (Q2). |
