@@ -1,22 +1,19 @@
 [project]
 name = "olist-data-analysis"
 version = "0.1.0"
-description = "Add your description here"
+description = "Late delivery vs review score analysis on Olist data"
 readme = "README.md"
-authors = [
-    { name = "umeed", email = "aumeed179@gmail.com" }
-]
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
-    "matplotlib>=3.11.2",
-    "numpy>=2.5.5",
-    "pandas>=3.1.1",
-    "seaborn>=0.13.2",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "psycopg2-binary",
+    "python-dotenv",
+    "seaborn",
+    "sqlalchemy<2.1",
+    "ipykernel",
 ]
 
-[project.scripts]
-olist-data-analysis = "olist_data_analysis:main"
-
-[build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false

@@ -17,6 +17,8 @@ Scope: delivered orders, purchases 2017-01-01 to 2018-08-31 (96,203 orders). Lat
 - **Fact:** Late orders score 1.72 points lower, and their 1-2 star share is about 5.9 times higher (my arithmetic).
 - **Fact:** The result is robust to the dedupe rule. Keeping the lowest score per order instead of the latest changes the averages by 0.01.
 - **Hypothesis:** Delay itself drives the low scores. The drop with each delay bucket supports this, but seller, category, and product quality were not controlled for.
+- **Limit:** Beyond 60 days late there are only 84 orders (80 reviewed), and beyond 100 days only 39 (37 reviewed). Their averages (2.84 and 3.0) are too noisy to interpret, so the delay effect is read from the 8+ day bucket as a whole (3,313 orders), not from the extreme tail.
+- **Limit:** Five orders arrived more than 100 days early. They are too few to matter and were kept in the data.
 
 ## Q2: Which states have the worst late-delivery rate?
 
