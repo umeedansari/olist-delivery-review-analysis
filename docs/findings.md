@@ -49,6 +49,9 @@ Scope: delivered orders, purchases 2017-01-01 to 2018-08-31 (96,203 orders). Lat
 - **Not tested:** I have not run a significance test. Do it in Python before using the word "significant".
 - **Limit:** A repeat means a second delivered order inside the analysis window.
 - **Hypothesis:** A bad first delivery reduces return purchases. The sample of repeaters in the late group is small (82 to 136).
+- **Fact:** A two-proportion z-test finds the gap statistically significant at both cutoffs (2018-03-01: z = -2.73, p = 0.0064; 2018-01-01: z = -3.38, p = 0.0007). The cohorts overlap, so this is one robustness check, not two independent results.
+- **Limit:** Significance shows the gap is unlikely to be chance. It does not show cause, because state, seller, and category were not controlled for. The effect is small in absolute terms (about 1 percentage point).
+- **Limit:** "First order" means first within the analysis window. A customer's earlier 2016 orders are not visible.
 
 ## What the data cannot show
 

@@ -13,6 +13,7 @@ dependencies = [
     "seaborn",
     "sqlalchemy<2.1",
     "ipykernel",
+    "statsmodels>=0.15.0",
 ]
 
 [tool.uv]
