@@ -42,7 +42,7 @@ Results and what they do and do not show are in [docs/findings.md](docs/findings
 
 ```
 sql/        01_schema, 02_load, 03_checks, 04_clean_views, 05_analysis
-notebooks/  01_eda.ipynb          (TODO: add the notebook name if charts live elsewhere)
+notebooks/  01_eda.ipynb          
 docs/       questions, data_quality_log, findings
 images/     charts and dashboard screenshot
 ```
